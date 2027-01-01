@@ -290,7 +290,7 @@ const TRACK_META = {
     duration: "3:48",
     eyebrow: "Featured original · ReverbNation Spotlight",
     subtitle: "A realistic love song · studio recording · 3:48 · ReverbNation Featured",
-    desc: "Reb calls it a realistic love song: candid, playful and about accepting one another as we are. Written, arranged and performed by Reb — guitar, vocals, banjo, keyboard and cajon.",
+    desc: "Reb calls it a realistic love song: candid, playful and about accepting one another as we are. Written, arranged and performed by Reb — guitar, vocals, keyboard and cajon.",
     img: "images/songs/rn-35118509.jpg",
     lpIdleImg: "images/featured-reb-guitar.jpg",
     pos: "50% 42%",
