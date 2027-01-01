@@ -449,11 +449,11 @@ p + p {
 .hero-photo {
   position: absolute;
   right: 0;
-  top: -36px;
+  top: 0;
   width: 55%;
-  height: calc(100% + 56px);
-  object-fit: cover;
-  object-position: 54% 18%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
   filter: brightness(1.06) contrast(1.04) saturate(1.06);
   transform: translate3d(0, var(--hero-parallax, 0px), 0);
   will-change: transform;
@@ -5280,7 +5280,8 @@ dialog.is-fallback-open {
   }
   .hero-photo {
     width: 52.5%;
-    object-position: 50% 18%;
+    object-fit: contain;
+    object-position: right center;
   }
   .hero::after {
     background:
@@ -5405,7 +5406,8 @@ dialog.is-fallback-open {
   .hero-photo {
     width: 56%;
     right: 0;
-    object-position: 47% 20%;
+    object-fit: contain;
+    object-position: right center;
   }
   .hero::after {
     background: linear-gradient(
@@ -5570,14 +5572,14 @@ dialog.is-fallback-open {
     inset: auto;
     top: 118px;
     left: auto;
-    right: -8px;
+    right: 0;
     bottom: 0;
     width: clamp(275px, 78%, 430px);
-    height: auto;
+    height: calc(100% - 118px);
     aspect-ratio: auto;
     max-height: none;
-    object-fit: cover;
-    object-position: 78% 24%;
+    object-fit: contain;
+    object-position: right bottom;
     opacity: 1;
     z-index: -2;
     transform: none;
