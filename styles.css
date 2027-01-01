@@ -488,22 +488,22 @@ p + p {
 }
 
 .hero h1 {
-  font-size: clamp(50px, 7vw, 76px);
+  font-size: clamp(44px, 6vw, 66px);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.05;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   color: var(--ivory-bright);
   animation: hero-enter 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
 .hero .tagline {
-  font-size: clamp(20px, 2.3vw, 24px);
+  font-size: clamp(18px, 2vw, 22px);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
   color: #fdf6ea;
   max-width: 540px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   animation: hero-enter 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
 }
 
@@ -5618,7 +5618,7 @@ dialog.is-fallback-open {
     width: 100%;
   }
   .hero h1 {
-    font-size: clamp(41.8px, 11.4vw, 53.2px);
+    font-size: clamp(38px, 10vw, 48px);
     line-height: 1.02;
     margin-bottom: 5px;
     max-width: 100%;
@@ -5630,7 +5630,7 @@ dialog.is-fallback-open {
     font-size: 11px;
   }
   .hero .tagline {
-    font-size: clamp(17.5px, 4.7vw, 22px);
+    font-size: clamp(16px, 4.2vw, 20px);
     line-height: 1.25;
     margin-bottom: 10px;
     max-width: 100%;
