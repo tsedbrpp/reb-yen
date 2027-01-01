@@ -657,11 +657,13 @@ p + p {
 }
 
 .hero .location {
+  font-family: 'Aptos', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-style: normal;
   color: #e4d1e2;
   font-size: 16px;
   font-weight: 500;
+  letter-spacing: 0.01em;
   margin: 0 0 8px;
-  padding-left: 0.35em;
   animation: hero-enter 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
@@ -5455,10 +5457,10 @@ dialog.is-fallback-open {
     justify-content: center;
   }
   .hero-record {
-    /* Desktop: center inside the left 50% column, nudged slightly right. */
+    /* Desktop: center inside the left 50% column. */
     margin-inline: auto;
     position: relative;
-    left: 14px;
+    left: 0;
     --rec: clamp(165.540375px, 15.28065vw, 216.475875px);
     width: 89.137125%;
     max-width: 480px;
@@ -5491,7 +5493,7 @@ dialog.is-fallback-open {
 
 @media (min-width: 1200px) {
   .hero-record {
-    left: 14px;
+    left: 0;
   }
   .site-header > .container,
   .hero > .container,
@@ -5531,7 +5533,7 @@ dialog.is-fallback-open {
     max-width: 50%;
   }
   .hero-record {
-    left: 14px;
+    left: 0;
     max-width: 480px;
   }
 }
@@ -5587,7 +5589,7 @@ dialog.is-fallback-open {
   }
   .hero-record {
     position: relative;
-    left: 10px;
+    left: 0;
     --rec: clamp(172px, 21.5vw, 200px);
     width: fit-content;
     max-width: min(264px, 37vw);
@@ -7038,11 +7040,12 @@ html.album-motion-off .hero-record.is-attract .spin-record .disc::before { anima
 .fx-ch { display: inline-block; will-change: transform, opacity; }
 .fx-pending .fx-ch { opacity: 0; }
 
-/* Hero: Book Reb button (jumps to the contact form) */
+/* Hero: Contact Reb button (jumps to the contact form) */
 .hero-book-btn {
-  background: rgba(30, 14, 30, 0.45);
-  border-color: rgba(255, 250, 241, 0.72);
+  background: rgba(239, 169, 119, 0.14);
+  border-color: rgba(239, 169, 119, 0.78);
   color: var(--ivory-bright);
+  box-shadow: 0 8px 24px rgba(239, 169, 119, 0.16);
   text-shadow: none;
 }
 .hero-book-btn:hover,
@@ -7050,4 +7053,5 @@ html.album-motion-off .hero-record.is-attract .spin-record .disc::before { anima
   background: var(--ivory-bright);
   border-color: var(--ivory-bright);
   color: var(--plum);
+  box-shadow: 0 10px 28px rgba(255, 250, 241, 0.25);
 }
