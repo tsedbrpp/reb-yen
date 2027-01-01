@@ -582,12 +582,12 @@ p + p {
 
 .hero-eye-sparkles span:nth-child(1) {
   left: 39.5%;
-  top: 27.5%;
+  top: 31%;
 }
 
 .hero-eye-sparkles span:nth-child(2) {
   left: 52%;
-  top: 25.5%;
+  top: 29%;
   animation-delay: 0.72s;
 }
 
