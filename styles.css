@@ -483,14 +483,14 @@ p + p {
   object-position: center center;
   filter: brightness(1.06) contrast(1.08) saturate(1.08) drop-shadow(0 24px 48px rgba(10, 4, 14, 0.65));
   -webkit-mask-image:
-    linear-gradient(90deg, transparent 16%, rgba(0, 0, 0, 0.55) 24%, #000 34%, #000 66%, rgba(0, 0, 0, 0.55) 76%, transparent 84%),
-    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 8%, #000 18%, #000 80%, rgba(0, 0, 0, 0.55) 90%, transparent 100%);
+    linear-gradient(90deg, transparent 12%, rgba(0, 0, 0, 0.7) 18%, #000 24%, #000 76%, rgba(0, 0, 0, 0.7) 82%, transparent 88%),
+    linear-gradient(180deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(90deg, transparent 16%, rgba(0, 0, 0, 0.55) 24%, #000 34%, #000 66%, rgba(0, 0, 0, 0.55) 76%, transparent 84%),
-    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 8%, #000 18%, #000 80%, rgba(0, 0, 0, 0.55) 90%, transparent 100%);
+    linear-gradient(90deg, transparent 12%, rgba(0, 0, 0, 0.7) 18%, #000 24%, #000 76%, rgba(0, 0, 0, 0.7) 82%, transparent 88%),
+    linear-gradient(180deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
   mask-composite: intersect;
-  transform: perspective(900px) translate3d(var(--hero-shift-x, 0px), calc(var(--hero-parallax, 0px) + var(--hero-shift-y, 0px)), 0) rotateX(var(--hero-tilt-x, 0deg)) rotateY(var(--hero-tilt-y, 0deg)) scale(1.1);
+  transform: perspective(900px) translate3d(var(--hero-shift-x, 0px), calc(var(--hero-parallax, 0px) + var(--hero-shift-y, 0px)), 0) rotateX(var(--hero-tilt-x, 0deg)) rotateY(var(--hero-tilt-y, 0deg));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
   will-change: transform;
   z-index: -2;
@@ -6274,7 +6274,7 @@ dialog.is-fallback-open {
     scroll-behavior: auto !important;
   }
   .hero-photo {
-    transform: scale(1.1) !important;
+    transform: none !important;
     will-change: auto !important;
   }
   html.js-motion .reveal-ready,
