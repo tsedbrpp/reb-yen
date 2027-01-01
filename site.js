@@ -274,6 +274,35 @@ window.addEventListener(
   },
   { passive: true }
 );
+
+if (heroSection) {
+  let heroPointerRaf = 0;
+  heroSection.addEventListener('pointermove', (e) => {
+    if (prefersReducedMotion || window.innerWidth <= 700 || e.pointerType === 'touch') return;
+    if (heroPointerRaf) return;
+    const { clientX, clientY } = e;
+    heroPointerRaf = requestAnimationFrame(() => {
+      heroPointerRaf = 0;
+      const rect = heroSection.getBoundingClientRect();
+      const nx = ((clientX - rect.left) / Math.max(1, rect.width)) - 0.5;
+      const ny = ((clientY - rect.top) / Math.max(1, rect.height)) - 0.5;
+      heroSection.style.setProperty('--hero-shift-x', `${(nx * -16).toFixed(2)}px`);
+      heroSection.style.setProperty('--hero-shift-y', `${(ny * -10).toFixed(2)}px`);
+      heroSection.style.setProperty('--hero-tilt-x', `${(ny * -4).toFixed(2)}deg`);
+      heroSection.style.setProperty('--hero-tilt-y', `${(nx * 5).toFixed(2)}deg`);
+      heroSection.style.setProperty('--hero-glow-x', `${(75 + nx * 14).toFixed(1)}%`);
+      heroSection.style.setProperty('--hero-glow-y', `${(48 + ny * 14).toFixed(1)}%`);
+    });
+  });
+  heroSection.addEventListener('pointerleave', () => {
+    heroSection.style.removeProperty('--hero-shift-x');
+    heroSection.style.removeProperty('--hero-shift-y');
+    heroSection.style.removeProperty('--hero-tilt-x');
+    heroSection.style.removeProperty('--hero-tilt-y');
+    heroSection.style.removeProperty('--hero-glow-x');
+    heroSection.style.removeProperty('--hero-glow-y');
+  });
+}
 updateScrollEffects();
 
 // ============================================================================
