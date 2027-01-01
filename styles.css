@@ -473,27 +473,122 @@ p + p {
   transition: background-position 0.35s ease-out;
 }
 
-.hero-photo {
+.hero-photo-wrap {
   position: absolute;
   right: 0;
   top: 0;
   width: 55%;
   height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: -2;
+}
+
+.hero-photo-frame {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 720 / 988;
+  transform: perspective(900px) translate3d(var(--hero-shift-x, 0px), calc(var(--hero-parallax, 0px) + var(--hero-shift-y, 0px)), 0) rotateX(var(--hero-tilt-x, 0deg)) rotateY(var(--hero-tilt-y, 0deg));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hero-photo-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   object-position: center center;
   filter: brightness(1.06) contrast(1.08) saturate(1.08) drop-shadow(0 24px 48px rgba(10, 4, 14, 0.65));
   -webkit-mask-image:
-    linear-gradient(90deg, transparent 12%, rgba(0, 0, 0, 0.7) 18%, #000 24%, #000 76%, rgba(0, 0, 0, 0.7) 82%, transparent 88%),
+    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.7) 8%, #000 16%, #000 84%, rgba(0, 0, 0, 0.7) 92%, transparent 100%),
     linear-gradient(180deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(90deg, transparent 12%, rgba(0, 0, 0, 0.7) 18%, #000 24%, #000 76%, rgba(0, 0, 0, 0.7) 82%, transparent 88%),
+    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.7) 8%, #000 16%, #000 84%, rgba(0, 0, 0, 0.7) 92%, transparent 100%),
     linear-gradient(180deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
   mask-composite: intersect;
-  transform: perspective(900px) translate3d(var(--hero-shift-x, 0px), calc(var(--hero-parallax, 0px) + var(--hero-shift-y, 0px)), 0) rotateX(var(--hero-tilt-x, 0deg)) rotateY(var(--hero-tilt-y, 0deg));
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
-  will-change: transform;
-  z-index: -2;
+}
+
+@keyframes hero-eye-sparkle {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+  }
+  28% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.15) rotate(22deg);
+  }
+  52% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.7) rotate(45deg);
+  }
+  72% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1) rotate(68deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.25) rotate(95deg);
+  }
+}
+
+.hero-eye-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-eye-sparkles span {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255, 253, 245, 0.98) 0%, rgba(255, 232, 185, 0.75) 28%, transparent 70%);
+  animation: hero-eye-sparkle 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.55s 1 both;
+}
+
+.hero-eye-sparkles span::before,
+.hero-eye-sparkles span::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.98) 50%, transparent 100%);
+}
+
+.hero-eye-sparkles span::before {
+  width: 100%;
+  height: 2px;
+}
+
+.hero-eye-sparkles span::after {
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.98) 50%, transparent 100%);
+}
+
+.hero-eye-sparkles span:nth-child(1) {
+  left: 39%;
+  top: 22.5%;
+}
+
+.hero-eye-sparkles span:nth-child(2) {
+  left: 51.5%;
+  top: 20.5%;
+  animation-delay: 0.72s;
 }
 
 .hero::after {
@@ -5315,10 +5410,8 @@ dialog.is-fallback-open {
   .hero h1 {
     font-size: clamp(47.5px, 6.65vw, 72.2px);
   }
-  .hero-photo {
+  .hero-photo-wrap {
     width: 52.5%;
-    object-fit: contain;
-    object-position: center center;
   }
   .hero::after {
     background:
@@ -5394,7 +5487,7 @@ dialog.is-fallback-open {
 }
 
 @media (min-width: 1345px) {
-  .hero-photo {
+  .hero-photo-wrap {
     width: 685px;
     right: calc((100% - 1345px) / 2);
   }
@@ -5449,11 +5542,9 @@ dialog.is-fallback-open {
   .site-nav a {
     padding: 8px 10px;
   }
-  .hero-photo {
+  .hero-photo-wrap {
     width: 56%;
     right: 0;
-    object-fit: contain;
-    object-position: center center;
   }
   .hero::after {
     background: linear-gradient(
@@ -5624,7 +5715,7 @@ dialog.is-fallback-open {
     display: flex;
     flex-direction: column;
   }
-  .hero-photo {
+  .hero-photo-wrap {
     position: absolute;
     inset: auto;
     top: 118px;
@@ -5633,14 +5724,19 @@ dialog.is-fallback-open {
     bottom: 0;
     width: clamp(275px, 78%, 430px);
     height: calc(100% - 118px);
+    opacity: 1;
+    z-index: -2;
+  }
+  .hero-photo-frame {
+    transform: none;
+    will-change: auto;
+  }
+  .hero-photo {
     aspect-ratio: auto;
     max-height: none;
     object-fit: contain;
     object-position: center bottom;
     opacity: 1;
-    z-index: -2;
-    transform: none;
-    will-change: auto;
     filter: brightness(1.06) contrast(1.04) saturate(1.06);
     -webkit-mask-image:
       linear-gradient(180deg, transparent 0%, #000 14%, #000 100%),
@@ -6273,9 +6369,12 @@ dialog.is-fallback-open {
     animation: none !important;
     scroll-behavior: auto !important;
   }
-  .hero-photo {
+  .hero-photo-frame {
     transform: none !important;
     will-change: auto !important;
+  }
+  .hero-eye-sparkles {
+    display: none;
   }
   html.js-motion .reveal-ready,
   html.js-motion .kinetic-quote.reveal-ready .lyric-line,
