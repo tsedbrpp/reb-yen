@@ -496,10 +496,24 @@ p + p {
   will-change: transform;
 }
 
+@keyframes hero-head-turn {
+  0% {
+    transform: perspective(900px) rotateY(-9deg) rotateX(2deg) scale(0.985);
+  }
+  48% {
+    transform: perspective(900px) rotateY(4.5deg) rotateX(-1deg) scale(1.01);
+  }
+  100% {
+    transform: perspective(900px) rotateY(0deg) rotateX(0deg) scale(1);
+  }
+}
+
 .hero-photo-frame picture {
   display: block;
   width: 100%;
   height: 100%;
+  transform-origin: 48% 28%;
+  animation: hero-head-turn 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s 1 both;
 }
 
 .hero-photo {
